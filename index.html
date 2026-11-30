@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nikita Booth – Software Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Software engineer specialising in AI systems, backend development, and automation. Founder of QuantPlace." />
+  <link rel="icon" type="image/png" href="/favicon_minimal_gear.png">
+  <style>
+    :root {
+      --bg: #070815;
+      --bg-alt: #0f1020;
+      --accent: #7b5cff;
+      --accent-soft: rgba(123, 92, 255, 0.12);
+      --accent-mid: rgba(123, 92, 255, 0.25);
+      --text: #f5f5f7;
+      --muted: #a3a3b5;
+      --card: #141527;
+      --border: #2a2b40;
+      --card-hover: #191b2e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── LAYOUT ── */
+    .wrapper { max-width: 900px; margin: 0 auto; padding: 0 20px 80px; }
+
+    /* ── HEADER ── */
+    header {
+      padding: 28px 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 64px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .header-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .header-links a {
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+
+    .header-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      margin-bottom: 72px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-avatar {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 2px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: #a78bff;
+    }
+
+    .hero-bio {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    .hero-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+      justify-content: center;
+    }
+
+    .skill-tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(123, 92, 255, 0.3);
+      color: #d0cbff;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .btn-primary:hover { background: #6b4ee0; }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); color: #e2e0ff; }
+
+    /* ── SECTION HEADINGS ── */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    /* ── FEATURED PROJECT (QuantPlace) ── */
+    .featured {
+      margin-bottom: 72px;
+    }
+
+    .featured-card {
+      background: linear-gradient(135deg, #141527, #1a1535);
+      border: 1px solid rgba(123,92,255,0.3);
+      border-radius: 24px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #a78bff;
+      background: var(--accent-soft);
+      border: 1px solid rgba(123,92,255,0.3);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 14px;
+    }
+
+    .featured-title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .featured-tagline {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 520px;
+      line-height: 1.65;
+    }
+
+    .featured-bullets {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 24px;
+      margin-bottom: 24px;
+    }
+
+    .featured-bullets li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      gap: 7px;
+      align-items: flex-start;
+    }
+
+    .featured-bullets li::before {
+      content: "→";
+      color: var(--accent);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .featured-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 24px;
+    }
+
+    .stack-tag {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: "SF Mono", "Fira Code", monospace;
+    }
+
+    .featured-links { display: flex; gap: 10px; }
+
+    /* ── PROJECT GRID ── */
+    .projects {
+      margin-bottom: 72px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      transition: 0.18s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(123,92,255,0.3);
+    }
+
+    .project-icon {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+    }
+
+    .project-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .project-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      flex: 1;
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .project-lang {
+      font-size: 0.74rem;
+      font-family: "SF Mono", "Fira Code", monospace;
+      color: var(--muted);
+    }
+
+    .project-link {
+      font-size: 0.78rem;
+      color: var(--accent);
+      border: 1px solid rgba(123,92,255,0.3);
+      border-radius: 999px;
+      padding: 3px 10px;
+      transition: 0.15s;
+    }
+
+    .project-link:hover { background: var(--accent-soft); }
+
+    /* ── EXPERIENCE ── */
+    .experience {
+      margin-bottom: 72px;
+    }
+
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .exp-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 0 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .exp-item:first-child { padding-top: 0; }
+    .exp-item:last-child { border-bottom: none; }
+
+    .exp-date {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 3px;
+      font-family: "SF Mono", "Fira Code", monospace;
+    }
+
+    .exp-body {}
+
+    .exp-role {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .exp-company {
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .exp-bullets li {
+      font-size: 0.83rem;
+      color: var(--muted);
+      display: flex;
+      gap: 8px;
+    }
+
+    .exp-bullets li::before {
+      content: "·";
+      color: var(--accent);
+      flex-shrink: 0;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    /* ── SKILLS ── */
+    .skills-section {
+      margin-bottom: 72px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .skill-group {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .skill-group-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .skill-pill {
+      font-size: 0.78rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+    }
+
+    .contact-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .contact-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(255,255,255,0.03);
+      transition: 0.15s;
+    }
+
+    .contact-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    .contact-chip svg { flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+      opacity: 0.7;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      header { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .featured-bullets { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .exp-item { grid-template-columns: 1fr; gap: 4px; }
+      .exp-date { padding-top: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Nikita Booth</div>
+    <nav class="header-links">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/KuroskeNB" target="_blank">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="/photo.jpg" alt="Nikita Booth" class="hero-avatar" />
+    <div class="hero-eyebrow">Software Engineer</div>
+    <h1 class="hero-title">Building <em>AI systems</em>, backends &amp; automation.</h1>
+    <p class="hero-bio">
+      I'm a software engineer combining AI agents, backend development, and systems programming.
+      I build production-grade platforms, LLM pipelines, and automation workflows -
+      from financial data marketplaces to voice AI and custom game engines.
+    </p>
+    <div class="hero-skills">
+      <span class="skill-tag">Python · FastAPI</span>
+      <span class="skill-tag">Next.js · React</span>
+      <span class="skill-tag">C++ · C#</span>
+      <span class="skill-tag">LangChain · MCP</span>
+      <span class="skill-tag">n8n · Automation</span>
+      <span class="skill-tag">Docker · PostgreSQL</span>
+      <span class="skill-tag">Claude Code</span>
+    </div>
+    <div class="hero-cta">
+      <a href="https://quantplace.org" target="_blank" class="btn-primary">QuantPlace ↗</a>
+      <a href="#contact" class="btn-ghost">Get in touch</a>
+      <a href="https://github.com/KuroskeNB" target="_blank" class="btn-ghost">GitHub ↗</a>
+    </div>
+  </section>
+
+  <!-- FEATURED: QUANTPLACE -->
+  <section class="featured" id="projects">
+    <div class="section-label">Featured Project</div>
+    <div class="featured-card">
+      <div class="featured-badge">Founder &amp; Lead Engineer</div>
+      <h2 class="featured-title">QuantPlace.org</h2>
+      <p class="featured-tagline">
+        A B2B Data-as-a-Service marketplace for institutional-grade trading datasets -
+        order book L2/L3, OHLCV, sentiment, and AI training data.
+        Vendors upload datasets; quants and AI researchers discover, preview, and purchase them with escrow-protected payments.
+      </p>
+      <ul class="featured-bullets">
+        <li>FastAPI + async SQLAlchemy backend with Celery workers for background jobs</li>
+        <li>Next.js 15 + React 19 frontend with full auth flow and vendor dashboard</li>
+        <li>Per-buyer watermarking and stolen-upload detection via SHA-256 fingerprints</li>
+        <li>MCP server for AI agents to search and evaluate datasets in-IDE</li>
+        <li>Plisio crypto payments with 3-day escrow and auto-release</li>
+        <li>Validation pipeline with Benford's Law, OHLC checks, and timestamp analysis</li>
+        <li>AWS Rekognition moderation bot, Reddit social volume index pipeline</li>
+        <li>Built-in backtester, data quality checker, correlation explorer, dataset diff tool</li>
+      </ul>
+      <div class="featured-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">FastAPI</span>
+        <span class="stack-tag">Next.js</span>
+        <span class="stack-tag">PostgreSQL</span>
+        <span class="stack-tag">Celery</span>
+        <span class="stack-tag">Redis</span>
+        <span class="stack-tag">Cloudflare R2</span>
+        <span class="stack-tag">Docker</span>
+        <span class="stack-tag">AWS Rekognition</span>
+        <span class="stack-tag">MCP</span>
+        <span class="stack-tag">Alembic</span>
+        <span class="stack-tag">Claude Code</span>
+      </div>
+      <div class="featured-links">
+        <a href="https://quantplace.org" target="_blank" class="btn-primary">Visit QuantPlace ↗</a>
+        <a href="https://github.com/KuroskeNB/quantplace-mcp" target="_blank" class="btn-ghost">MCP on GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHER PROJECTS -->
+  <section class="projects">
+    <div class="section-label">More Projects</div>
+    <div class="project-grid">
+
+      <a class="project-card" href="https://github.com/KuroskeNB/quantplace-mcp" target="_blank">
+        <div class="project-icon">🔌</div>
+        <div class="project-title">QuantPlace MCP Server</div>
+        <p class="project-desc">
+          Model Context Protocol server for QuantPlace. Lets AI agents (Claude, Cursor, Windsurf)
+          search datasets, preview samples, check metadata and evaluate vendors directly inside the IDE -
+          no browser needed.
+        </p>
+        <div class="project-footer">
+          <span class="project-lang">Python · FastMCP</span>
+          <span class="project-link">GitHub ↗</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/KuroskeNB/qPrompts" target="_blank">
+        <div class="project-icon">⚡</div>
+        <div class="project-title">qPrompts</div>
+        <p class="project-desc">
+          Personal prompt engineering toolkit. A collection of reusable prompt templates, evaluation
+          utilities and multi-step reasoning patterns built during AI model training work at Outlier.ai.
+        </p>
+        <div class="project-footer">
+          <span class="project-lang">Python</span>
+          <span class="project-link">GitHub ↗</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/KuroskeNB/AreYouAlive" target="_blank">
+        <div class="project-icon">🎮</div>
+        <div class="project-title">AreYouAlive - AI in Unreal Engine</div>
+        <p class="project-desc">
+          C++ integration of LLM-powered AI companions into Unreal Engine.
+          Custom plugin bridging UE5 actor lifecycle with real-time language model responses for NPC dialogue.
+        </p>
+        <div class="project-footer">
+          <span class="project-lang">C++ · Unreal Engine</span>
+          <span class="project-link">GitHub ↗</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/KuroskeNB/KuroEngine" target="_blank">
+        <div class="project-icon">⚙️</div>
+        <div class="project-title">KuroEngine</div>
+        <p class="project-desc">
+          Custom game engine built from scratch in C++ on top of OpenGL.
+          Includes a scene graph, entity-component system, shader pipeline, and basic physics.
+        </p>
+        <div class="project-footer">
+          <span class="project-lang">C++ · OpenGL</span>
+          <span class="project-link">GitHub ↗</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="experience" id="experience">
+    <div class="section-label">Experience</div>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-date">Dec 2024 –<br>Sep 2025</div>
+        <div class="exp-body">
+          <div class="exp-role">Prompt Engineer</div>
+          <div class="exp-company">Outlier.ai · Remote</div>
+          <ul class="exp-bullets">
+            <li>Refined multi-step reasoning prompts to improve model accuracy on complex logic tasks.</li>
+            <li>Reviewed and scored AI outputs using detailed rubrics, marking edge cases and failure modes.</li>
+            <li>Architected an automated LLM evaluation framework in LangChain to benchmark model performance across reasoning chains.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">2026 –<br>present</div>
+        <div class="exp-body">
+          <div class="exp-role">Founder &amp; Lead Engineer</div>
+          <div class="exp-company">QuantPlace.org · Self-funded</div>
+          <ul class="exp-bullets">
+            <li>Built a scalable DaaS backend to ingest and serve high-frequency financial datasets.</li>
+            <li>Implemented MCP integration reducing AI researcher integration time by 90%.</li>
+            <li>Designed validation pipeline, per-buyer watermarking, and stolen-upload detection.</li>
+            <li>Full-stack: FastAPI backend, Next.js frontend, Celery workers, Cloudflare R2, Docker.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Ongoing</div>
+        <div class="exp-body">
+          <div class="exp-role">AI Automation &amp; Agentic Engineer</div>
+          <div class="exp-company">Freelance · Fiverr</div>
+          <ul class="exp-bullets">
+            <li>Engineered low-latency Voice AI infrastructure using Retell AI with real-time CRM sync.</li>
+            <li>Designed n8n automated workflows for RAG-powered customer support bots.</li>
+            <li>Orchestrated multi-API integrations reducing operating costs by 50%+ vs. human-led ops.</li>
+            <li>Built PayPal subscription and invoicing systems for multiple client services.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Sep 2023 –<br>Dec 2024</div>
+        <div class="exp-body">
+          <div class="exp-role">C++ Game Developer</div>
+          <div class="exp-company">CRIME Mobile · Remote</div>
+          <ul class="exp-bullets">
+            <li>Worked on a seasonal battle pass system with monetization features.</li>
+            <li>Implemented thematic server events to boost player engagement and retention.</li>
+            <li>Maintained and improved the live codebase, resolving player-reported issues.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills-section">
+    <div class="section-label">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-label">Languages</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">C++</span>
+          <span class="skill-pill">C#</span>
+          <span class="skill-pill">JavaScript</span>
+          <span class="skill-pill">TypeScript</span>
+          <span class="skill-pill">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Backend &amp; Infra</div>
+        <div class="skill-pills">
+          <span class="skill-pill">FastAPI</span>
+          <span class="skill-pill">SQLAlchemy</span>
+          <span class="skill-pill">Celery</span>
+          <span class="skill-pill">PostgreSQL</span>
+          <span class="skill-pill">Redis</span>
+          <span class="skill-pill">Docker</span>
+          <span class="skill-pill">Alembic</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">AI &amp; Automation</div>
+        <div class="skill-pills">
+          <span class="skill-pill">LangChain</span>
+          <span class="skill-pill">MCP</span>
+          <span class="skill-pill">Claude Code</span>
+          <span class="skill-pill">n8n</span>
+          <span class="skill-pill">ComfyUI</span>
+          <span class="skill-pill">Retell AI</span>
+          <span class="skill-pill">VADER</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-title">Get in touch</div>
+    <p class="contact-sub">Open to interesting projects, collaborations, and contract work.</p>
+    <div class="contact-links">
+
+      <a href="mailto:kvintero08@gmail.com" class="contact-chip">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        kvintero08@gmail.com
+      </a>
+
+      <a href="https://www.linkedin.com/in/nikita-but-949116263" target="_blank" class="contact-chip">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn ↗
+      </a>
+
+      <a href="https://github.com/KuroskeNB" target="_blank" class="contact-chip">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub ↗
+      </a>
+
+      <a href="https://quantplace.org" target="_blank" class="contact-chip">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        QuantPlace.org ↗
+      </a>
+
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Nikita Booth · Israel
+  </footer>
+
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
