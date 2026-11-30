@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Nikita Booth – Software Engineer</title>
+  <title>Nikita Booth – AI Solutions Engineer</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Software engineer specialising in AI systems, backend development, and automation. Founder of QuantPlace." />
+  <meta name="description" content="AI Solutions Engineer and Head of AI. Production AI agents, RAG pipelines, MCP integrations and LLM evals. Founder of QuantPlace." />
   <link rel="icon" type="image/png" href="/favicon_minimal_gear.png">
   <style>
     :root {
@@ -336,6 +336,114 @@
 
     .project-link:hover { background: var(--accent-soft); }
 
+    /* ── CASE STUDIES ── */
+    .cases {
+      margin-bottom: 72px;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .case-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .case-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .case-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .flow {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 18px 0;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(0,0,0,0.2);
+      border: 1px dashed var(--border);
+    }
+
+    .flow-node {
+      font-size: 0.75rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+
+    .flow-node.ai {
+      border-color: rgba(123,92,255,0.45);
+      background: var(--accent-soft);
+      color: #d0cbff;
+    }
+
+    .flow-node.human {
+      border-color: rgba(52,211,153,0.45);
+      background: rgba(52,211,153,0.08);
+      color: #a7f3d0;
+    }
+
+    .flow-arrow {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .flow-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: -8px;
+      margin-bottom: 16px;
+    }
+
+    .flow-legend span::before {
+      content: "";
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: -1px;
+    }
+
+    .flow-legend .lg-ai::before { background: rgba(123,92,255,0.6); }
+    .flow-legend .lg-human::before { background: rgba(52,211,153,0.6); }
+
+    .case-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .case-result {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .case-result span { color: #a78bff; }
+
     /* ── EXPERIENCE ── */
     .experience {
       margin-bottom: 72px;
@@ -410,7 +518,7 @@
 
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
 
@@ -527,25 +635,28 @@
   <!-- HERO -->
   <section class="hero">
     <img src="/photo.jpg" alt="Nikita Booth" class="hero-avatar" />
-    <div class="hero-eyebrow">Software Engineer</div>
+    <div class="hero-eyebrow">AI Solutions Engineer</div>
     <h1 class="hero-title">Building <em>AI systems</em>, backends &amp; automation.</h1>
     <p class="hero-bio">
-      I'm a software engineer combining AI agents, backend development, and systems programming.
-      I build production-grade platforms, LLM pipelines, and automation workflows -
-      from financial data marketplaces to voice AI and custom game engines.
+      I'm an AI Solutions Engineer and Head of AI at a 30-person agency. I design and ship
+      production AI agents, RAG pipelines and MCP integrations with a human in the loop,
+      and prove they work with eval harnesses. Based in Israel, relocating to Prague.
     </p>
     <div class="hero-skills">
       <span class="skill-tag">Python · FastAPI</span>
-      <span class="skill-tag">Next.js · React</span>
-      <span class="skill-tag">C++ · C#</span>
-      <span class="skill-tag">LangChain · MCP</span>
+      <span class="skill-tag">Azure AI Foundry</span>
+      <span class="skill-tag">RAG · Evals</span>
+      <span class="skill-tag">LangChain · LangGraph</span>
+      <span class="skill-tag">MCP · Claude Code</span>
       <span class="skill-tag">n8n · Automation</span>
+      <span class="skill-tag">Next.js · React</span>
       <span class="skill-tag">Docker · PostgreSQL</span>
-      <span class="skill-tag">Claude Code</span>
+      <span class="skill-tag">C++ · C#</span>
     </div>
     <div class="hero-cta">
       <a href="https://quantplace.org" target="_blank" class="btn-primary">QuantPlace ↗</a>
       <a href="#contact" class="btn-ghost">Get in touch</a>
+      <a href="/Nikita_Booth_CV.pdf" download class="btn-ghost">Download CV ↓</a>
       <a href="https://github.com/KuroskeNB" target="_blank" class="btn-ghost">GitHub ↗</a>
     </div>
   </section>
@@ -592,6 +703,65 @@
     </div>
   </section>
 
+  <!-- CASE STUDIES -->
+  <section class="cases">
+    <div class="section-label">Case Studies</div>
+    <div class="case-grid">
+
+      <article class="case-card">
+        <h3 class="case-title">AI Outreach Orchestrator</h3>
+        <p class="case-desc">
+          An agent plans the outreach strategy and campaigns and selects best-fit recipients.
+          A human approves each stage before anything moves forward.
+        </p>
+        <ol class="flow" aria-label="Brief, then the agent plans strategy, a human approves, the agent plans campaigns, a human approves, the agent selects recipients, a human approves, then the campaign is sent">
+          <li class="flow-node">Brief &amp; goals</li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-node ai">Plan strategy</li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-node human">Approve</li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-node ai">Plan campaigns</li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-node human">Approve</li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-node ai">Select recipients</li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-node human">Approve</li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-node">Send</li>
+        </ol>
+        <div class="flow-legend"><span class="lg-ai">AI agent step</span><span class="lg-human">Human approval</span></div>
+        <div class="case-meta">
+          <div class="case-result">Result: <span>~80% less time on outreach</span></div>
+          <span class="project-lang">n8n · LangChain · LLM APIs</span>
+        </div>
+      </article>
+
+      <article class="case-card">
+        <h3 class="case-title">Human-in-the-loop YouTube Publishing</h3>
+        <p class="case-desc">
+          A scheduled pipeline drafts SEO-oriented titles and descriptions with AI;
+          a human reviews them before the video is published on schedule.
+        </p>
+        <ol class="flow" aria-label="Video ready, then AI drafts SEO title and description, a human reviews, then scheduled publishing">
+          <li class="flow-node">Video ready</li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-node ai">AI drafts SEO title &amp; description</li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-node human">Review &amp; edit</li>
+          <li class="flow-arrow" aria-hidden="true">→</li>
+          <li class="flow-node">Scheduled publish</li>
+        </ol>
+        <div class="flow-legend"><span class="lg-ai">AI step</span><span class="lg-human">Human review</span></div>
+        <div class="case-meta">
+          <div class="case-result">Result: <span>10–15 min → ~2 min per video</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
   <!-- OTHER PROJECTS -->
   <section class="projects">
     <div class="section-label">More Projects</div>
@@ -615,8 +785,8 @@
         <div class="project-icon">⚡</div>
         <div class="project-title">qPrompts</div>
         <p class="project-desc">
-          Personal prompt engineering toolkit. A collection of reusable prompt templates, evaluation
-          utilities and multi-step reasoning patterns built during AI model training work at Outlier.ai.
+          Open-source LLM evaluation framework: rubric scoring, LLM-as-a-judge and regression suites
+          to benchmark prompts and models across reasoning chains. Built during AI model training work at Outlier.ai.
         </p>
         <div class="project-footer">
           <span class="project-lang">Python</span>
@@ -659,14 +829,15 @@
     <div class="exp-list">
 
       <div class="exp-item">
-        <div class="exp-date">Dec 2024 –<br>Sep 2025</div>
+        <div class="exp-date">Jun 2026 –<br>present</div>
         <div class="exp-body">
-          <div class="exp-role">Prompt Engineer</div>
-          <div class="exp-company">Outlier.ai · Remote</div>
+          <div class="exp-role">Head of AI &amp; Automation</div>
+          <div class="exp-company">Percepto International · Israel, Hybrid</div>
           <ul class="exp-bullets">
-            <li>Refined multi-step reasoning prompts to improve model accuracy on complex logic tasks.</li>
-            <li>Reviewed and scored AI outputs using detailed rubrics, marking edge cases and failure modes.</li>
-            <li>Architected an automated LLM evaluation framework in LangChain to benchmark model performance across reasoning chains.</li>
+            <li>Lead and mentor a small development team building automated management of official brand pages and social media, moving delivery to a CI/CD workflow.</li>
+            <li>Cut outreach time by ~80% with an AI outreach orchestrator that plans strategy and campaigns and selects best-fit recipients, with a human approving each stage.</li>
+            <li>Cut YouTube publishing time from 10–15 to ~2 minutes per video with scheduled, human-in-the-loop publishing and AI-generated, SEO-oriented titles and descriptions.</li>
+            <li>Lead AI adoption across the agency and built a strategy assistant agent for executives.</li>
           </ul>
         </div>
       </div>
@@ -686,21 +857,33 @@
       </div>
 
       <div class="exp-item">
-        <div class="exp-date">Ongoing</div>
+        <div class="exp-date">Jan 2025 –<br>present</div>
         <div class="exp-body">
-          <div class="exp-role">AI Automation &amp; Agentic Engineer</div>
-          <div class="exp-company">Freelance · Fiverr</div>
+          <div class="exp-role">Independent AI Engineer</div>
+          <div class="exp-company">Contract, Part-time · Remote</div>
           <ul class="exp-bullets">
-            <li>Engineered low-latency Voice AI infrastructure using Retell AI with real-time CRM sync.</li>
-            <li>Designed n8n automated workflows for RAG-powered customer support bots.</li>
-            <li>Orchestrated multi-API integrations reducing operating costs by 50%+ vs. human-led ops.</li>
-            <li>Built PayPal subscription and invoicing systems for multiple client services.</li>
+            <li>Cut manual workload by 50%+ for a field-service company with customer-facing and internal agents on Azure AI Foundry (RAG, CosmosDB).</li>
+            <li>Built a WhatsApp AI booking agent (n8n, GCP) that handles live customer bookings every day.</li>
+            <li>Built a Voice AI agent (Retell AI, custom webhooks) with real-time CRM sync for inbound calls.</li>
           </ul>
         </div>
       </div>
 
       <div class="exp-item">
-        <div class="exp-date">Sep 2023 –<br>Dec 2024</div>
+        <div class="exp-date">Dec 2024 –<br>Sep 2025</div>
+        <div class="exp-body">
+          <div class="exp-role">Prompt Engineer</div>
+          <div class="exp-company">Outlier.ai · Remote</div>
+          <ul class="exp-bullets">
+            <li>Refined multi-step reasoning prompts to improve model accuracy on complex logic tasks.</li>
+            <li>Reviewed and scored AI outputs using detailed rubrics, marking edge cases and failure modes.</li>
+            <li>Built qPrompts, an automated LLM evaluation framework in LangChain (LLM-as-a-judge, regression suites), cutting manual review time 2–3x. Open source.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Mar 2023 –<br>Dec 2024</div>
         <div class="exp-body">
           <div class="exp-role">C++ Game Developer</div>
           <div class="exp-company">CRIME Mobile · Remote</div>
@@ -745,13 +928,26 @@
       <div class="skill-group">
         <div class="skill-group-label">AI &amp; Automation</div>
         <div class="skill-pills">
+          <span class="skill-pill">Azure AI Foundry</span>
           <span class="skill-pill">LangChain</span>
+          <span class="skill-pill">LangGraph</span>
+          <span class="skill-pill">RAG</span>
+          <span class="skill-pill">LLM Evaluation</span>
+          <span class="skill-pill">Qdrant</span>
           <span class="skill-pill">MCP</span>
           <span class="skill-pill">Claude Code</span>
           <span class="skill-pill">n8n</span>
           <span class="skill-pill">ComfyUI</span>
           <span class="skill-pill">Retell AI</span>
-          <span class="skill-pill">VADER</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Cloud</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Azure</span>
+          <span class="skill-pill">AWS (Rekognition)</span>
+          <span class="skill-pill">GCP</span>
+          <span class="skill-pill">Cloudflare R2</span>
         </div>
       </div>
     </div>
@@ -760,12 +956,12 @@
   <!-- CONTACT -->
   <section class="contact-section" id="contact">
     <div class="contact-title">Get in touch</div>
-    <p class="contact-sub">Open to interesting projects, collaborations, and contract work.</p>
+    <p class="contact-sub">Open to full-time AI engineering roles in Prague and the EU. Israeli citizen with free access to the Czech labor market — no work permit needed.</p>
     <div class="contact-links">
 
-      <a href="mailto:kvintero08@gmail.com" class="contact-chip">
+      <a href="mailto:butmykyta@gmail.com" class="contact-chip">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        kvintero08@gmail.com
+        butmykyta@gmail.com
       </a>
 
       <a href="https://www.linkedin.com/in/nikita-but-949116263" target="_blank" class="contact-chip">
@@ -787,7 +983,7 @@
   </section>
 
   <footer>
-    © <span id="year"></span> Nikita Booth · Israel
+    © <span id="year"></span> Nikita Booth · Israel → Prague
   </footer>
 
 </div>
